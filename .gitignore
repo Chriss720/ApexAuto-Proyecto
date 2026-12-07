@@ -1,0 +1,30 @@
+# Python y entornos virtuales
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# Bases de datos locales de desarrollo y secretos
+*.sqlite3
+.env
+
+# Flutter y compilaciones (se generan en CI/CD o local, nunca se suben al repo)
+app_vehiculos/build/
+app_vehiculos/.dart_tool/
+app_vehiculos/.flutter-plugins
+app_vehiculos/.flutter-plugins-dependencies
+app_vehiculos/android/local.properties
+app_vehiculos/android/.gradle/
+app_vehiculos/.idea/
+*.iml
+
+# Keystores y secretos Android
+*.jks
+*.keystore
+key.properties
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

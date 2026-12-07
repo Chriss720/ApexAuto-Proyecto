@@ -1,0 +1,12 @@
+{
+  "arbol": {
+    "archivo": "modelo_vehiculos.joblib",
+    "accuracy": 0.952,
+    "macro_f1": 0.945
+  },
+  "bosque": {
+    "archivo": "modelo_vehiculos_rf.joblib",
+    "accuracy": 0.976,
+    "macro_f1": 0.9745
+  }
+}

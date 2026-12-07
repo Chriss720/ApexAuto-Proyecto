@@ -1,0 +1,251 @@
+texto,intencion
+hola,saludo
+hola buenas tardes,saludo
+buenos dias,saludo
+buenas noches,saludo
+hey que tal,saludo
+hola busco asesoria,saludo
+que tal me puedes ayudar,saludo
+hola buen dia,saludo
+saludos,saludo
+hola amigo,saludo
+que onda como estas,saludo
+hola quiero informacion,saludo
+buen dia necesito ayuda,saludo
+hola asistente,saludo
+hola estoy buscando carro,saludo
+buenas tardes quisiera cotizar,saludo
+holaa,saludo
+hey hola,saludo
+que tal buenos dias,saludo
+hola me atiendes por favor,saludo
+buenas tardes asesor,saludo
+hola buenas noches necesito orientacion,saludo
+que tal hola,saludo
+buen dia concesionaria,saludo
+saludos equipo apexauto,saludo
+hola me puedes orientar,saludo
+buenas tardes busco ayuda,saludo
+hola un gusto saludarte,saludo
+hey buenas tardes,saludo
+hola necesito un asesor automotriz,saludo
+tengo un presupuesto de 400 mil pesos para ir a la escuela,recomendar_vehiculo
+busco un auto para la universidad somos 4 pasajeros,recomendar_vehiculo
+necesito camioneta para trabajo pesado y carga,recomendar_vehiculo
+somos 7 personas y salimos mucho de viaje en carretera,recomendar_vehiculo
+tengo 500000 pesos y lo quiero para trabajar en ciudad,recomendar_vehiculo
+que coche me recomiendas para mi familia de 5 personas,recomendar_vehiculo
+busco carro economico para ir a estudiar y moverme en ciudad,recomendar_vehiculo
+quiero un vehiculo electrico con presupuesto de 900 mil,recomendar_vehiculo
+necesito una pickup 4x4 para terraceria y obra,recomendar_vehiculo
+mi presupuesto es de 350 mil para primer auto,recomendar_vehiculo
+que auto me conviene para viajes largos y poco consumo de gasolina,recomendar_vehiculo
+busco un deportivo rapido para dos pasajeros,recomendar_vehiculo
+somos 6 en la familia que suv nos recomiendas,recomendar_vehiculo
+tengo 700 mil pesos quiero una suv hibrida para viajar,recomendar_vehiculo
+para repartir o trabajo diario que carro me recomiendas,recomendar_vehiculo
+que auto se ajusta a 450 mil pesos 5 pasajeros para escuela,recomendar_vehiculo
+tengo 2 millones y busco un sedan ejecutivo de lujo,recomendar_vehiculo
+cual me recomiendas segun mi presupuesto y uso,recomendar_vehiculo
+me ayudas a elegir un coche para trabajo y viajes,recomendar_vehiculo
+quiero comprar un carro para la escuela y ciudad con 380 mil,recomendar_vehiculo
+cuento con 600 mil pesos somos 4 y viajamos en carretera,recomendar_vehiculo
+busco auto ahorrador de gasolina para ir al trabajo diario,recomendar_vehiculo
+necesito vehiculo amplio para 7 pasajeros y equipaje,recomendar_vehiculo
+tengo 850 mil pesos prefiero hibrido o electrico para ciudad,recomendar_vehiculo
+recomiendame el mejor modelo para mi presupuesto de 480000,recomendar_vehiculo
+soy estudiante necesito un carro barato de mantener,recomendar_vehiculo
+trabajo en campo y necesito camioneta de carga 4x4,recomendar_vehiculo
+viajo cada fin de semana con mi pareja y dos hijos,recomendar_vehiculo
+mi presupuesto maximo es 750 mil busco una suv segura,recomendar_vehiculo
+quiero un auto deportivo para 2 personas sin importar consumo,recomendar_vehiculo
+ayudame a escoger vehiculo con 550 mil pesos para oficina,recomendar_vehiculo
+sugiereme un coche familiar somos 6 con presupuesto de 950 mil,recomendar_vehiculo
+cual vehiculo conviene para estudiante con 360 mil pesos,recomendar_vehiculo
+busco camioneta para llevar herramienta en terraceria con 850 mil,recomendar_vehiculo
+quiero recomendacion de auto hibrido para trabajo en ciudad,recomendar_vehiculo
+cual carro me sugieres con 420 mil pesos para cuatro pasajeros,recomendar_vehiculo
+tengo 1 millon de pesos y quiero un electrico para carretera,recomendar_vehiculo
+necesito recomendacion de auto confiable para viajes familiares,recomendar_vehiculo
+que coche elegir con presupuesto de 650 mil y espacio en cajuela,recomendar_vehiculo
+recomiendame un auto segun mis necesidades de transporte,recomendar_vehiculo
+que vehiculos tienen disponibles en el catalogo,buscar_catalogo
+muestrame los autos de marca mazda,buscar_catalogo
+tienen modelos toyota o nissan,buscar_catalogo
+quiero ver las suv del catalogo,buscar_catalogo
+cuales deportivos tienen en venta,buscar_catalogo
+ver el inventario de camionetas pickup,buscar_catalogo
+que autos electricos manejan en la agencia,buscar_catalogo
+cuanto cuesta el toyota camry,buscar_catalogo
+tienen carros marca ford o bmw,buscar_catalogo
+muestrame los autos mas populares,buscar_catalogo
+ensename el catalogo completo de vehiculos,buscar_catalogo
+que modelos audi o mercedes tienen,buscar_catalogo
+cual es el precio del tesla model 3,buscar_catalogo
+tienen autos compactos baratos en inventario,buscar_catalogo
+ver lista de vehiculos disponibles,buscar_catalogo
+que marcas manejan en la tienda,buscar_catalogo
+quiero ver detalles de la ford explorer,buscar_catalogo
+muestrame los sedanes disponibles,buscar_catalogo
+que camionetas ford tienen en existencia,buscar_catalogo
+tienen el roadster disponible,buscar_catalogo
+lista de autos en inventario,buscar_catalogo
+que precio tiene el nissan versa,buscar_catalogo
+muestrame los modelos de tesla disponibles,buscar_catalogo
+tienen ford ranger en el catalogo,buscar_catalogo
+cuales coches hibridos tienen en venta,buscar_catalogo
+quiero consultar el catalogo de vehiculos,buscar_catalogo
+que modelos mazda manejan y su precio,buscar_catalogo
+muestrame autos marca toyota,buscar_catalogo
+tienen el audi r8 en existencia,buscar_catalogo
+ver catalogo de carros nuevos,buscar_catalogo
+donde esta mi cotizacion VEH-2026-A1B2C3,consultar_folio
+quiero rastrear mi folio VEH-2026-9F8E7D,consultar_folio
+como va mi solicitud VEH-2026-123456,consultar_folio
+consultar estado de mi apartado por folio,consultar_folio
+quiero revisar mi folio de cotizacion,consultar_folio
+estatus de mi orden VEH-2026-FF0011,consultar_folio
+donde checo el avance de mi apartado,consultar_folio
+tengo un folio quiero ver su estado,consultar_folio
+ya quedo aprobada mi cotizacion VEH-2026-ABCD12,consultar_folio
+revisar folio VEH-2026-778899,consultar_folio
+buscar mi folio VEH-2026-001122,consultar_folio
+seguimiento de cotizacion por codigo,consultar_folio
+quiero consultar el folio de mi carro apartado,consultar_folio
+dime el estatus de mi solicitud VEH-2026-CC4455,consultar_folio
+como va mi tramite de compra con folio,consultar_folio
+revisar codigo de cotizacion VEH-2026-88AA11,consultar_folio
+quiero verificar mi orden VEH-2026-556677,consultar_folio
+donde veo el estado de mi folio,consultar_folio
+consultar apartado VEH-2026-332211,consultar_folio
+mi folio es VEH-2026-998877 como va,consultar_folio
+rastrear cotizacion VEH-2026-112233,consultar_folio
+verificar estatus de folio VEH-2026-445566,consultar_folio
+como consulto mi numero de folio,consultar_folio
+estado actual de mi solicitud VEH-2026-AABBCC,consultar_folio
+puedes buscar el folio VEH-2026-DEAD01,consultar_folio
+quiero saber si ya se registro mi folio,consultar_folio
+checar seguimiento del folio VEH-2026-776655,consultar_folio
+consulta mi cotizacion con numero VEH-2026-CAFE09,consultar_folio
+donde reviso el estatus de mi apartado,consultar_folio
+tengo el codigo VEH-2026-102030 quiero verlo,consultar_folio
+por que me salio compacto urbano,explicar_recomendacion
+por que me recomendaron compacto y no electrico,explicar_recomendacion
+por que las reglas corrigieron mi recomendacion,explicar_recomendacion
+como decide el recomendador que segmento me toca,explicar_recomendacion
+por que me toco suv familiar para 6 pasajeros,explicar_recomendacion
+por que me asignaron pickup de trabajo,explicar_recomendacion
+que significa corregido por reglas en el resultado,explicar_recomendacion
+por que no me salio un electrico con 380 mil pesos,explicar_recomendacion
+explicame como funcionan los cinco segmentos de autos,explicar_recomendacion
+cual es la regla de presupuesto del recomendador,explicar_recomendacion
+por que descartaron el sedan para 7 personas,explicar_recomendacion
+como funciona el modelo de inteligencia artificial que recomienda,explicar_recomendacion
+por que cambio la sugerencia del arbol de decision,explicar_recomendacion
+que diferencia hay entre el chatbot y el recomendador,explicar_recomendacion
+por que me recomendo sedan ejecutivo en lugar de deportivo,explicar_recomendacion
+que toma en cuenta el recomendador para elegir segmento,explicar_recomendacion
+por que para terraceria me mandan a pickup 4x4,explicar_recomendacion
+cuales son las reglas de negocio del recomendador,explicar_recomendacion
+por que dice techo presupuestal en mi sugerencia,explicar_recomendacion
+explicame por que me salio ese segmento de auto,explicar_recomendacion
+que parametros usa el recomendador automotriz,explicar_recomendacion
+por que pide minimo 620 mil para suv de tres filas,explicar_recomendacion
+por que me sugirio compacto urbano si pedi electrico,explicar_recomendacion
+como se combinan el modelo y las reglas de negocio,explicar_recomendacion
+por que el asistente no inventa la recomendacion,explicar_recomendacion
+me explicas el motivo de mi resultado en el recomendador,explicar_recomendacion
+por que aparecio aviso de presupuesto en mi consulta,explicar_recomendacion
+en que casos las reglas corrigen al modelo,explicar_recomendacion
+por que me toco ese tipo de vehiculo,explicar_recomendacion
+que segmentos existen en la recomendacion de autos,explicar_recomendacion
+tienen planes de financiamiento o mensualidades,financiamiento
+cual es el enganche minimo para sacar un carro,financiamiento
+a cuantos meses puedo financiar un vehiculo,financiamiento
+aceptan credito automotriz o pago de contado,financiamiento
+como funciona el credito y el enganche,financiamiento
+que requisitos piden para credito de auto,financiamiento
+que es el cat en un credito automotriz,financiamiento
+puedo dar mi auto a cuenta para el enganche,financiamiento
+que tasa de interes y comision por apertura manejan,financiamiento
+puedo pagar a 48 o 60 mensualidades,financiamiento
+que documentos necesito para sacar credito automotriz,financiamiento
+incluye seguro el financiamiento del vehiculo,financiamiento
+cuanto piden de enganche recomendado segun condusef,financiamiento
+cuanto de mis ingresos debo destinar a la mensualidad,financiamiento
+conviene plazo de 48 meses o de 72 meses,financiamiento
+aceptan transferencia spei de contado,financiamiento
+que recomienda condusef para credito de auto,financiamiento
+necesito comprobante de ingresos para el financiamiento,financiamiento
+es obligatorio el seguro de cobertura amplia en el credito,financiamiento
+puedo financiar el seguro junto con el auto,financiamiento
+como calculo mi capacidad de pago mensual,financiamiento
+cuanto cuesta la comision por apertura de credito,financiamiento
+que porcentaje de enganche conviene dar,financiamiento
+tienen credito a 12 24 36 o 48 meses,financiamiento
+me piden historial en buro de credito,financiamiento
+que gastos adicionales debo considerar al financiar un carro,financiamiento
+donde comparo tasas de credito automotriz,financiamiento
+requisitos de financiamiento para comprar carro nuevo,financiamiento
+como funciona el pago de contado o credito,financiamiento
+puedo entregar mi coche usado a cuenta,financiamiento
+que garantia tienen los vehiculos nuevos,politicas_garantia
+como aplica la norma nom 160 en autos nuevos,politicas_garantia
+que pasa con la garantia si mi auto esta en el taller,politicas_garantia
+cubren grua sin costo si falla por garantia,politicas_garantia
+cual es el horario de la agencia automotriz,politicas_garantia
+como agendo una prueba de manejo gratuita,politicas_garantia
+cuanto tiempo tarda la entrega del coche nuevo,politicas_garantia
+el contrato esta registrado ante profeco,politicas_garantia
+que documentos me entregan con el carro nuevo,politicas_garantia
+donde puedo presentar una queja ante profeco o concilianet,politicas_garantia
+que diferencia hay entre auto hibrido electrico y gasolina,politicas_garantia
+cuales son las ventajas de un carro hibrido en ciudad,politicas_garantia
+que necesito en casa para cargar un auto electrico,politicas_garantia
+como comparar rendimiento de combustible en ecovehiculos conuee,politicas_garantia
+cuantos anos de garantia tiene la bateria de un electrico,politicas_garantia
+como funciona el apartado en linea con folio,politicas_garantia
+que requisitos piden para hacer una prueba de manejo,politicas_garantia
+abren los sabados o domingos en la concesionaria,politicas_garantia
+se pausa la garantia cuando el coche esta en reparacion,politicas_garantia
+cuando conviene comprar motor a gasolina tradicional,politicas_garantia
+puedo usar mi cuenta en web y en android al mismo tiempo,politicas_garantia
+que derechos tengo al comprar un vehiculo nuevo en mexico,politicas_garantia
+cuanto dura la prueba de manejo en agencia,politicas_garantia
+me dan manual en espanol y poliza de garantia sellada,politicas_garantia
+que hace el portal ecovehiculos de conuee e inecc,politicas_garantia
+tienen garantia de fabrica por escrito,politicas_garantia
+cuales son las politicas de entrega de la agencia,politicas_garantia
+cuantos dias habiles tarda en entregarse el vehiculo,politicas_garantia
+que cubre la nom 160 scfi 2014 de profeco,politicas_garantia
+la bateria de un hibrido o electrico tiene garantia extendida,politicas_garantia
+cual es la receta de tacos al pastor,no_se
+quien gano el partido de futbol ayer,no_se
+como esta el clima en marte hoy,no_se
+ayudame con mi tarea de historia universal,no_se
+quiero pedir una pizza con pepperoni,no_se
+traduce este texto al frances por favor,no_se
+cual es la capital de australia,no_se
+dime un chiste de programadores,no_se
+cuanto cuesta un boleto de avion a cancun,no_se
+recomiendame una pelicula de terror,no_se
+como se prepara el cafe espresso,no_se
+cual es la raiz cuadrada de 144,no_se
+escribeme un poema sobre la luna,no_se
+quien pinto la mona lisa,no_se
+cuantos planetas tiene el sistema solar,no_se
+dame una rutina de gimnasio para pierna,no_se
+como arreglo mi lavadora descompuesta,no_se
+cual es la cancion mas escuchada hoy,no_se
+reservame un hotel en acapulco,no_se
+dime el pronostico de lluvia para manana,no_se
+quien descubrio america en 1492,no_se
+dame una receta de pastel de chocolate,no_se
+cual es el precio del dolar hoy en bolsa,no_se
+explicame la teoria de la relatividad de einstein,no_se
+como instalar linux en mi computadora,no_se
+que series nuevas salieron en netflix,no_se
+cual es el telefono de una pizzeria cercana,no_se
+cuanto mide la torre eiffel en paris,no_se
+resuelve la ecuacion cuadratica x cuadrada menos cuatro,no_se
+recomiendame un libro de ciencia ficcion,no_se

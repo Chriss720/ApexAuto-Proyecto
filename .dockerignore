@@ -1,0 +1,10 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+*.sqlite3
+app_vehiculos/build
+app_vehiculos/.dart_tool
+app_vehiculos/android/.gradle
+docs

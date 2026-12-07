@@ -1,0 +1,14 @@
+{
+  "total_ejemplos": 250,
+  "intenciones": [
+    "buscar_catalogo",
+    "consultar_folio",
+    "explicar_recomendacion",
+    "financiamiento",
+    "no_se",
+    "politicas_garantia",
+    "recomendar_vehiculo",
+    "saludo"
+  ],
+  "accuracy_test": 0.8254
+}

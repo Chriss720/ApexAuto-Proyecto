@@ -1,0 +1,106 @@
+# Orquestación completa de Microservicios — ApexAuto AI (Proyecto 3)
+# Puerta única publicada: http://localhost:8000 (Flutter Web + API Gateway)
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: apexauto-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-vehiculos}
+      POSTGRES_USER: ${POSTGRES_USER:-vehiculos}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vehiculos}
+    volumes:
+      - datos_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-vehiculos}"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  migrar:
+    build: ./servicios/pedidos
+    image: apexauto-pedidos:latest
+    container_name: apexauto-migrar
+    command: python manage.py migrate --noinput
+    environment:
+      DJANGO_DEBUG: "0"
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-cambiar-en-produccion}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,10.0.2.2,*}
+      POSTGRES_HOST: db
+      POSTGRES_DB: ${POSTGRES_DB:-vehiculos}
+      POSTGRES_USER: ${POSTGRES_USER:-vehiculos}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vehiculos}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  pedidos:
+    build: ./servicios/pedidos
+    image: apexauto-pedidos:latest
+    container_name: apexauto-pedidos
+    environment:
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-0}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-cambiar-en-produccion}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,10.0.2.2,*}
+      POSTGRES_HOST: db
+      POSTGRES_DB: ${POSTGRES_DB:-vehiculos}
+      POSTGRES_USER: ${POSTGRES_USER:-vehiculos}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vehiculos}
+      RECOMENDAR_URL: http://recomendar:8002
+      ASISTENTE_URL: http://asistente:8003
+    expose:
+      - "8001"
+    depends_on:
+      migrar:
+        condition: service_completed_successfully
+
+  recomendar:
+    build:
+      context: .
+      dockerfile: servicios/recomendar/Dockerfile
+    image: apexauto-recomendar:latest
+    container_name: apexauto-recomendar
+    environment:
+      PEDIDOS_URL: http://pedidos:8001
+    expose:
+      - "8002"
+
+  asistente:
+    build:
+      context: .
+      dockerfile: servicios/asistente/Dockerfile
+    image: apexauto-asistente:latest
+    container_name: apexauto-asistente
+    environment:
+      PEDIDOS_URL: http://pedidos:8001
+      RECOMENDAR_URL: http://recomendar:8002
+      CORPUS_DIR: /app/corpus
+    expose:
+      - "8003"
+
+  front-web:
+    build:
+      context: ./app_vehiculos
+      dockerfile: Dockerfile
+      args:
+        API_BASE: ${API_BASE:-}
+    image: apexauto-front-web:latest
+    container_name: apexauto-front-web
+    expose:
+      - "80"
+
+  gateway:
+    image: nginx:1.27-alpine
+    container_name: apexauto-gateway
+    ports:
+      - "8000:80"
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - pedidos
+      - recomendar
+      - asistente
+      - front-web
+
+volumes:
+  datos_pg:

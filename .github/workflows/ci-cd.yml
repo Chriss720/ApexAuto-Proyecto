@@ -1,0 +1,145 @@
+# Tubería CI/CD — ApexAuto AI (Proyecto 3: Microservicios + 2 IAs + Flutter Web y Android APK)
+# Adaptada de los apuntes "CI/CD: construir el artefacto" y "Tutorial: entregas_ui + Actions".
+
+name: CI-CD ApexAuto AI (Microservicios + Web + Android APK)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    tags:
+      - "v*"
+  pull_request:
+    branches: [ main ]
+
+env:
+  API_BASE_WEB: ""
+  API_BASE_ANDROID: "http://10.0.2.2:8000"
+
+jobs:
+  microservicios-y-modelos:
+    name: Microservicios (Pedidos, Recomendar, Asistente + 2 IAs .joblib)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias de entrenamiento y microservicios
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r ia_entrenamiento/requirements.txt
+          pip install -r servicios/pedidos/requirements.txt
+          pip install -r servicios/recomendar/requirements.txt
+          pip install -r servicios/asistente/requirements.txt
+
+      - name: Reproducir entrenamiento offline de ambas IAs (.joblib)
+        run: |
+          python ia_entrenamiento/generar_dataset_vehiculos.py
+          python ia_entrenamiento/entrenar_recomendador.py
+          python ia_entrenamiento/entrenar_asistente.py
+          python ia_entrenamiento/usar_modelo.py
+          python ia_entrenamiento/probar_asistente.py
+
+      - name: Probar microservicio Pedidos (Django + Repository + Facade + Observer + Plan B)
+        working-directory: servicios/pedidos
+        run: |
+          python manage.py check
+          python manage.py migrate --noinput
+          python manage.py test vehiculos -v 2
+
+      - name: Probar microservicio Recomendar (Flask + IA #1 + Strategy + Reglas)
+        working-directory: servicios/recomendar
+        run: python -m unittest discover -p "test_*.py" -v
+
+      - name: Probar microservicio Asistente (Flask + IA #2 + Motor RAG)
+        working-directory: servicios/asistente
+        run: python -m unittest discover -p "test_*.py" -v
+
+  flutter-web:
+    name: Cliente Flutter Web (analyze + test + build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app_vehiculos
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar Flutter stable
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Dependencias, análisis estático y pruebas unitarias
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test
+
+      - name: Compilar Flutter Web release
+        run: flutter build web --release --dart-define=API_BASE=${{ env.API_BASE_WEB }}
+
+      - name: Subir artefacto Web
+        uses: actions/upload-artifact@v4
+        with:
+          name: apexauto-web
+          path: app_vehiculos/build/web
+
+  flutter-apk:
+    name: Cliente Móvil Android (.apk)
+    needs: [ microservicios-y-modelos, flutter-web ]
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app_vehiculos
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar Java 17 para Gradle
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Instalar Flutter stable
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Compilar APK release
+        run: |
+          flutter pub get
+          flutter build apk --release --dart-define=API_BASE=${{ env.API_BASE_ANDROID }}
+
+      - name: Subir APK como Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: apexauto-android-apk
+          path: app_vehiculos/build/app/outputs/flutter-apk/app-release.apk
+
+  release:
+    name: Publicar GitHub Release (solo en tags v*)
+    needs: [ flutter-web, flutter-apk ]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Descargar APK generado
+        uses: actions/download-artifact@v4
+        with:
+          name: apexauto-android-apk
+          path: dist/android
+
+      - name: Adjuntar APK al Release del tag
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/android/app-release.apk
