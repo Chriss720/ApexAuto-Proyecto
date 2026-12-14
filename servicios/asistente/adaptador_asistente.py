@@ -119,7 +119,7 @@ def extraer_criterios(texto: str, previo: dict | None = None) -> dict:
 
 def _http_consultar_folio(folio: str) -> tuple[dict | None, str | None]:
     try:
-        r = requests.get(f"{PEDIDOS_URL}/api/vehiculos/solicitudes/{folio}/", timeout=3.0)
+        r = requests.get(f"{PEDIDOS_URL}/api/vehiculos/solicitudes/{folio}/", timeout=(1.2, 2.5))
         if r.status_code == 200:
             return r.json(), None
         if r.status_code == 404:
@@ -132,7 +132,7 @@ def _http_consultar_folio(folio: str) -> tuple[dict | None, str | None]:
 def _http_buscar_catalogo(consulta: str) -> tuple[list[dict], bool]:
     """Busca vehículos vivos en el microservicio Pedidos por HTTP."""
     try:
-        r = requests.get(f"{PEDIDOS_URL}/api/vehiculos/catalogo/", timeout=3.0)
+        r = requests.get(f"{PEDIDOS_URL}/api/vehiculos/catalogo/", timeout=(1.2, 2.5))
         if r.status_code != 200:
             return [], False
         todos = r.json().get("items", [])
@@ -152,7 +152,7 @@ def _http_buscar_catalogo(consulta: str) -> tuple[list[dict], bool]:
 
 def _http_pedir_recomendacion(payload: dict) -> tuple[dict | None, bool]:
     try:
-        r = requests.post(f"{RECOMENDAR_URL}/recomendar", json=payload, timeout=3.5)
+        r = requests.post(f"{RECOMENDAR_URL}/recomendar", json=payload, timeout=(1.2, 2.5))
         if r.status_code == 200:
             return r.json(), True
     except requests.RequestException:

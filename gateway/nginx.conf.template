@@ -1,0 +1,106 @@
+# Plantilla del API Gateway Nginx para modo distribuido en LAN (varias laptops)
+# nginx:1.27-alpine sustituye ${PEDIDOS_URL}, ${RECOMENDAR_URL}, ${ASISTENTE_URL} y ${FRONT_URL} al arrancar.
+
+server {
+    listen 80;
+    server_name _;
+
+    resolver 127.0.0.11 valid=10s ipv6=off;
+
+    # Respuesta JSON clara cuando uno de los microservicios remotos está caído
+    error_page 502 503 504 =503 @servicio_caido;
+    location @servicio_caido {
+        default_type application/json;
+        add_header Access-Control-Allow-Origin * always;
+        return 503 '{"error": "Este microservicio no está disponible en este momento, pero el resto del sistema sigue funcionando."}';
+    }
+
+    # --- Microservicio Recomendar (IA #1 + Strategy/Reglas) ---
+    location ~ ^/api/vehiculos/recomendar/?$ {
+        set $upstream_recomendar ${RECOMENDAR_URL};
+        proxy_pass $upstream_recomendar/recomendar;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_connect_timeout 2s;
+        proxy_read_timeout 4s;
+        proxy_intercept_errors on;
+    }
+
+    location ~ ^/api/vehiculos/estrategias/?$ {
+        set $upstream_recomendar ${RECOMENDAR_URL};
+        proxy_pass $upstream_recomendar/estrategias;
+        proxy_set_header Host $host;
+        proxy_connect_timeout 2s;
+        proxy_read_timeout 4s;
+        proxy_intercept_errors on;
+    }
+
+    location = /api/vehiculos/salud/recomendar {
+        set $upstream_recomendar ${RECOMENDAR_URL};
+        proxy_pass $upstream_recomendar/salud;
+        proxy_set_header Host $host;
+        proxy_connect_timeout 2s;
+        proxy_read_timeout 2s;
+        proxy_intercept_errors on;
+    }
+
+    # --- Microservicio Asistente (IA #2 + Motor RAG sobre corpus/) ---
+    location ~ ^/api/vehiculos/asistente/?$ {
+        set $upstream_asistente ${ASISTENTE_URL};
+        proxy_pass $upstream_asistente/asistente;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_connect_timeout 2s;
+        proxy_read_timeout 5s;
+        proxy_intercept_errors on;
+    }
+
+    location = /api/vehiculos/corpus/buscar {
+        set $upstream_asistente ${ASISTENTE_URL};
+        proxy_pass $upstream_asistente/corpus/buscar$is_args$args;
+        proxy_set_header Host $host;
+        proxy_connect_timeout 2s;
+        proxy_read_timeout 4s;
+        proxy_intercept_errors on;
+    }
+
+    location = /api/vehiculos/salud/asistente {
+        set $upstream_asistente ${ASISTENTE_URL};
+        proxy_pass $upstream_asistente/salud;
+        proxy_set_header Host $host;
+        proxy_connect_timeout 2s;
+        proxy_read_timeout 2s;
+        proxy_intercept_errors on;
+    }
+
+    # --- Microservicio Pedidos (Django + PostgreSQL: Catálogo, Auth, Folios, Observer) ---
+    location /api/vehiculos/ {
+        set $upstream_pedidos ${PEDIDOS_URL};
+        proxy_pass $upstream_pedidos;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_connect_timeout 2s;
+        proxy_read_timeout 7s;
+        proxy_intercept_errors on;
+    }
+
+    location /admin/ {
+        set $upstream_pedidos ${PEDIDOS_URL};
+        proxy_pass $upstream_pedidos;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+
+    # --- Cliente Flutter Web (estáticos detrás del mismo Gateway) ---
+    location / {
+        set $upstream_front ${FRONT_URL};
+        proxy_pass $upstream_front;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_connect_timeout 2s;
+        proxy_read_timeout 5s;
+    }
+}

@@ -43,9 +43,9 @@ def cargar_modelo(clave_modelo: str = "arbol"):
 
 
 def _obtener_catalogo_remoto() -> list[dict]:
-    """Consulta el catálogo vivo al microservicio Pedidos por HTTP interno."""
+    """Consulta el catálogo vivo al microservicio Pedidos por HTTP interno o LAN."""
     try:
-        resp = requests.get(f"{PEDIDOS_URL}/api/vehiculos/catalogo/", timeout=2.5)
+        resp = requests.get(f"{PEDIDOS_URL}/api/vehiculos/catalogo/", timeout=(1.2, 2.0))
         if resp.status_code == 200:
             return resp.json().get("items", [])
     except requests.RequestException:

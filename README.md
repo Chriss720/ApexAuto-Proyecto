@@ -99,6 +99,15 @@ Una vez levantado:
 
 ---
 
+## 3B. Ejecución Distribuida en Varias Laptops (LAN / Wi-Fi con Compañeros)
+
+Si cada compañero levanta un microservicio en su propia laptop y otra computadora entra como cliente al Gateway (`http://<IP_GATEWAY>:8000`), usen `docker-compose.lan.yml`, `.env.lan.example` y la guía detallada:
+
+- [Guía de Prueba Distribuida en Red Local (LAN / Varias Laptops)](docs/GUIA_PRUEBA_DISTRIBUIDA_LAN.md)
+- Script auxiliar de firewall e IP: `.\scripts\abrir_puertos_lan.ps1`
+
+---
+
 ## 4. URL Base por Plataforma (Flutter Web y Android)
 
 | Destino | Comando | URL Base por defecto | Cómo cambia |

@@ -1,0 +1,125 @@
+# Orquestación Distribuida en Red Local (LAN / Wi-Fi) — ApexAuto AI (Proyecto 3)
+# Permite que cada compañero levante un microservicio independiente en su propia laptop
+# y otra computadora (o celular) entre como cliente al Gateway (:8000).
+#
+# Antes de correr:
+#   1. Copia .env.lan.example a .env y coloca las IPs reales de cada compañero.
+#   2. En cada laptop levanta solo su perfil:
+#        Laptop 1 (Pedidos + BD):  docker compose -f docker-compose.lan.yml --profile pedidos up --build
+#        Laptop 2 (Recomendar):    docker compose -f docker-compose.lan.yml --profile recomendar up --build
+#        Laptop 3 (Asistente):     docker compose -f docker-compose.lan.yml --profile asistente up --build
+#        Laptop 4 (Gateway + Web): docker compose -f docker-compose.lan.yml --profile gateway up --build
+
+services:
+  db:
+    profiles: ["pedidos"]
+    image: postgres:16-alpine
+    container_name: apexauto-lan-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-vehiculos}
+      POSTGRES_USER: ${POSTGRES_USER:-vehiculos}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vehiculos}
+    volumes:
+      - datos_pg_lan:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-vehiculos}"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  migrar:
+    profiles: ["pedidos"]
+    build: ./servicios/pedidos
+    image: apexauto-pedidos:latest
+    container_name: apexauto-lan-migrar
+    command: python manage.py migrate --noinput
+    environment:
+      DJANGO_DEBUG: "0"
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-cambiar-en-produccion}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,10.0.2.2,*}
+      POSTGRES_HOST: db
+      POSTGRES_DB: ${POSTGRES_DB:-vehiculos}
+      POSTGRES_USER: ${POSTGRES_USER:-vehiculos}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vehiculos}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  pedidos:
+    profiles: ["pedidos"]
+    build: ./servicios/pedidos
+    image: apexauto-pedidos:latest
+    container_name: apexauto-lan-pedidos
+    ports:
+      - "8001:8001"
+    environment:
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-0}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-cambiar-en-produccion}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,10.0.2.2,*}
+      POSTGRES_HOST: db
+      POSTGRES_DB: ${POSTGRES_DB:-vehiculos}
+      POSTGRES_USER: ${POSTGRES_USER:-vehiculos}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vehiculos}
+      RECOMENDAR_URL: ${RECOMENDAR_URL:-http://127.0.0.1:8002}
+      ASISTENTE_URL: ${ASISTENTE_URL:-http://127.0.0.1:8003}
+    depends_on:
+      migrar:
+        condition: service_completed_successfully
+
+  recomendar:
+    profiles: ["recomendar"]
+    build:
+      context: .
+      dockerfile: servicios/recomendar/Dockerfile
+    image: apexauto-recomendar:latest
+    container_name: apexauto-lan-recomendar
+    ports:
+      - "8002:8002"
+    environment:
+      PEDIDOS_URL: ${PEDIDOS_URL:-http://127.0.0.1:8001}
+
+  asistente:
+    profiles: ["asistente"]
+    build:
+      context: .
+      dockerfile: servicios/asistente/Dockerfile
+    image: apexauto-asistente:latest
+    container_name: apexauto-lan-asistente
+    ports:
+      - "8003:8003"
+    environment:
+      PEDIDOS_URL: ${PEDIDOS_URL:-http://127.0.0.1:8001}
+      RECOMENDAR_URL: ${RECOMENDAR_URL:-http://127.0.0.1:8002}
+      CORPUS_DIR: /app/corpus
+
+  front-web:
+    profiles: ["gateway"]
+    build:
+      context: ./app_vehiculos
+      dockerfile: Dockerfile
+      args:
+        API_BASE: ""
+    image: apexauto-front-web:latest
+    container_name: apexauto-lan-front-web
+    expose:
+      - "80"
+
+  gateway:
+    profiles: ["gateway"]
+    image: nginx:1.27-alpine
+    container_name: apexauto-lan-gateway
+    ports:
+      - "8000:80"
+    environment:
+      NGINX_ENVSUBST_FILTER: "^(PEDIDOS_URL|RECOMENDAR_URL|ASISTENTE_URL|FRONT_URL)$"
+      PEDIDOS_URL: ${PEDIDOS_URL:-http://127.0.0.1:8001}
+      RECOMENDAR_URL: ${RECOMENDAR_URL:-http://127.0.0.1:8002}
+      ASISTENTE_URL: ${ASISTENTE_URL:-http://127.0.0.1:8003}
+      FRONT_URL: ${FRONT_URL:-http://front-web:80}
+    volumes:
+      - ./gateway/nginx.conf.template:/etc/nginx/templates/default.conf.template:ro
+    depends_on:
+      - front-web
+
+volumes:
+  datos_pg_lan:
